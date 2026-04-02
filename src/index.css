@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #020617;
+    --brand-indigo: #6366f1;
+    --brand-rose: #f43f5e;
+    --accent-slate: #94a3b8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  
+  body {
+    background-color: var(--bg-main);
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    @apply antialiased tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-indigo-500/30 text-white;
+  }
+}
+
+@layer utilities {
+  .brand-gradient {
+    @apply bg-gradient-to-r from-indigo-400 via-purple-400 to-rose-400 bg-clip-text text-transparent;
+  }
+
+  .brand-bg-gradient {
+    @apply bg-gradient-to-r from-indigo-600 to-rose-500;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .animate-rotate-slow {
+    animation: rotate 20s linear infinite;
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
+
+@layer components {
+  .brand-btn {
+    @apply relative overflow-hidden bg-indigo-600 text-white font-semibold text-[10px] tracking-widest uppercase px-10 py-4 rounded-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] hover:bg-indigo-500 flex items-center justify-center gap-2;
+  }
+
+  .secondary-btn {
+    @apply px-10 py-4 rounded-lg font-semibold text-[10px] tracking-widest uppercase border border-slate-800 text-slate-300 hover:text-white hover:bg-white/5 transition-all duration-300 flex items-center justify-center gap-2;
+  }
+
+  .glass-btn {
+    @apply px-6 py-2.5 rounded-lg font-semibold text-[9px] tracking-widest uppercase bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center justify-center gap-2;
+    backdrop-filter: blur(20px);
+  }
+
+  .pill-btn {
+    @apply px-4 py-1.5 rounded-full font-semibold text-[8px] tracking-widest uppercase border border-white/5 bg-white/5 text-slate-300 transition-all duration-300 flex items-center justify-center gap-2;
+  }
+
+  .brand-input {
+    @apply w-full px-6 py-4 bg-slate-900 border border-slate-800 rounded-lg text-white font-medium focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 transition-all duration-300 placeholder:text-slate-700;
+  }
+
+  .glass-card {
+    @apply p-12 rounded-[20px] shadow-2xl;
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .section-padding {
+    @apply py-32;
+  }
+}
